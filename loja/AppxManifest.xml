@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modelo: Empacotar.ps1 preenche a identidade e a versão. -->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap desktop rescap">
+  <Identity Name="NOME" Publisher="EDITOR" Version="0.0.0.0" ProcessorArchitecture="neutral" />
+  <Properties>
+    <DisplayName>Historicópia</DisplayName>
+    <PublisherDisplayName>EXIBIDO</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Resources>
+    <!-- O primeiro é o padrão para quem não usa nenhum dos dois. -->
+    <Resource Language="en-US" />
+    <Resource Language="pt-BR" />
+  </Resources>
+  <Dependencies>
+    <!-- Windows 10 1903: a primeira versão que já traz o .NET Framework 4.8. -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.18362.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+  <Applications>
+    <Application Id="App" Executable="Historicopia.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Historicópia" Description="ms-resource:Description"
+                          BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- Desligado até o usuário confirmar as Configurações. -->
+        <desktop:Extension Category="windows.startupTask" Executable="HistoricopiaMonitor.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="HistoricopiaMonitor" Enabled="false" DisplayName="Historicópia" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- O .NET Framework 4.8 já vem com o Windows 10/11: nada para instalar. -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Historicopia</AssemblyName>
+    <RootNamespace>Instante</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Historicópia</Product>
+    <AssemblyTitle>Historicópia</AssemblyTitle>
+    <NeutralLanguage>pt-BR</NeutralLanguage>
+    <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DebugType>embedded</DebugType>
+    <!-- Não grava no programa o caminho da pasta em que foi compilado. -->
+    <PathMap>$(MSBuildProjectDirectory)=Instante</PathMap>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <InternalsVisibleTo Include="Instante.Tests" />
+  </ItemGroup>
+
+</Project>

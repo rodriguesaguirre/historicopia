@@ -1,0 +1,6 @@
+# Copie os três valores de Partner Center > seu app > Gerenciamento do produto > Identidade do produto.
+# A cada envio, aumente a versão.
+nome=FernandoRAguirre.Historicpia
+editor=CN=986C0FD9-6AD8-4341-AE90-ED027FA1BB66
+exibido=FernandoRAguirre
+versao=1.0.0
