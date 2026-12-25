@@ -41,6 +41,11 @@ foreach ($exe in 'makeappx.exe', 'makepri.exe') {
 if (Test-Path $conteudo) { Remove-Item $conteudo -Recurse -Force }
 New-Item -ItemType Directory -Force "$conteudo\Assets" | Out-Null
 Invoke-Tool 'dotnet' @('publish', "$raiz\src\Instante", '-c', 'Release', '-o', $conteudo, '--nologo', '-v', 'q', "-p:Version=$($id.versao)")
+# O programa publicado não pode revelar pastas deste computador.
+$bytes = [IO.File]::ReadAllBytes("$conteudo\Historicopia.exe")
+foreach ($texto in [Text.Encoding]::GetEncoding(28591).GetString($bytes), [Text.Encoding]::Unicode.GetString($bytes), [Text.Encoding]::Unicode.GetString($bytes, 1, $bytes.Length - 1)) {
+    foreach ($proibido in $raiz, $env:USERPROFILE, 'RSDS', 'MPDB', '.pdb') { if ($texto.Contains($proibido)) { throw "O programa contém um caminho ou dados de depuração: $proibido" } }
+}
 # A inicialização do Windows não aceita argumentos: com este nome, o programa já abre como monitor.
 Copy-Item "$conteudo\Historicopia.exe" "$conteudo\HistoricopiaMonitor.exe"
 Copy-Item "$conteudo\Historicopia.exe.config" "$conteudo\HistoricopiaMonitor.exe.config"

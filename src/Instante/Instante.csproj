@@ -19,8 +19,8 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <DebugType>embedded</DebugType>
-    <!-- Não grava no programa o caminho da pasta em que foi compilado. -->
-    <PathMap>$(MSBuildProjectDirectory)=Instante</PathMap>
+    <!-- O programa publicado não leva informações de depuração, que guardam os caminhos das pastas do código. -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 
